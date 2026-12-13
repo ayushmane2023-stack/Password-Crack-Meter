@@ -1,0 +1,11 @@
+{
+  "name": "password-crack-meter",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "npx --yes serve . -l 3000",
+    "verify": "node tools/verify.mjs",
+    "test": "node tools/verify.mjs"
+  }
+}

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d18">
+  <meta name="description" content="Private, browser-based password strength analyzer and secure password generator.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'">
+  <title>Password Crack Meter — Security Lab</title>
+  <link rel="stylesheet" href="./css/style.css">
+  <script type="module" src="./js/app.js"></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Password Crack Meter home">
+        <span class="brand-mark">⌁</span><span><b>PASS<span>GUARD</span></b><small>PERSONAL SECURITY LAB</small></span>
+      </a>
+      <div class="top-actions"><span class="privacy"><i></i> 100% LOCAL · NO UPLOADS</span><button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle theme">☀</button></div>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow"><span></span> PASSWORD INTELLIGENCE</div>
+      <h1>Know how strong<br>your <em>password</em> really is.</h1>
+      <p>Analyze password patterns, estimate attack resistance, and create stronger credentials — privately in your browser.</p>
+    </section>
+
+    <section class="workspace">
+      <section class="panel input-panel">
+        <div class="section-head"><div><span class="kicker">01 / ANALYZE</span><h2>Test your password</h2></div><span class="live-pill"><i></i> LIVE ANALYSIS</span></div>
+        <label class="field-label" for="pw-input">YOUR PASSWORD</label>
+        <div class="password-field"><input id="pw-input" type="password" autocomplete="off" spellcheck="false" placeholder="Enter a password to begin…" aria-describedby="privacy-note"><button id="toggle-eye" type="button" aria-label="Show password">SHOW</button></div>
+        <div class="field-tools"><button id="clear-pw" class="text-btn" type="button">Clear input</button><span id="char-count">0 characters</span></div>
+        <p id="privacy-note" class="privacy-note">Your password never leaves this device. Avoid entering a password you currently use on an important account.</p>
+        <div class="sample-row"><span>TRY A SAMPLE</span><button class="sample-chip" data-sample="password123" type="button">password123</button><button class="sample-chip" data-sample="qwerty2024" type="button">qwerty2024</button><button class="sample-chip" data-sample="P@ssw0rd!99" type="button">P@ssw0rd!99</button></div>
+        <div class="divider"></div>
+        <div class="section-head generator-heading"><div><span class="kicker">02 / GENERATE</span><h2>Build a strong password</h2></div><span class="tag">WEB CRYPTO</span></div>
+        <div class="generator-controls">
+          <label for="length-range">Length <b id="length-value">20</b></label><input id="length-range" type="range" min="8" max="64" value="20">
+          <div class="option-grid">
+            <label><input id="opt-upper" type="checkbox" checked> Uppercase</label>
+            <label><input id="opt-lower" type="checkbox" checked> Lowercase</label>
+            <label><input id="opt-number" type="checkbox" checked> Numbers</label>
+            <label><input id="opt-symbol" type="checkbox" checked> Symbols</label>
+          </div>
+        </div>
+        <div class="generated-row"><code id="generated-pw">Click generate to create one</code><button id="copy-btn" class="outline-btn" type="button">COPY</button></div>
+        <div class="generator-actions"><button id="generate-btn" class="primary-btn" type="button"><span>✦</span> Generate password</button><span id="copy-status" role="status"></span></div>
+        <div class="share-row"><a id="whatsapp-share" href="https://wa.me/" target="_blank" rel="noopener noreferrer">Share analysis ↗</a><span>Only the estimate and page link are shared.</span></div>
+      </section>
+
+      <section class="panel analysis-panel" aria-label="Password analysis results">
+        <div class="section-head"><div><span class="kicker">03 / RESULTS</span><h2>Security overview</h2></div><span class="tag">ESTIMATE</span></div>
+        <div class="score-card">
+          <div class="score-top"><div><span class="muted-label">STRENGTH RATING</span><h3 id="strength-label">Waiting for input</h3><p id="score-caption">Enter a password to see your results.</p></div><div class="score-number"><strong id="score-number">—</strong><small>/ 4</small></div></div>
+          <div id="gauge" class="gauge" role="meter" aria-label="Password strength" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0"><span class="gauge-seg"></span><span class="gauge-seg"></span><span class="gauge-seg"></span><span class="gauge-seg"></span><span class="gauge-seg"></span></div>
+          <div class="score-foot"><span id="lock-icon">◈</span><span id="log-guesses">Estimated search space: —</span></div>
+        </div>
+        <div class="result-section"><div class="section-title"><h3>Attack-time estimates</h3><span>Illustrative scenarios</span></div>
+          <div class="scenarios-grid">
+            <article class="scenario-card"><span class="scenario-icon">⚡</span><small>FAST OFFLINE</small><strong id="time-fast">—</strong><span>10 billion guesses/sec</span></article>
+            <article class="scenario-card"><span class="scenario-icon">◉</span><small>SLOW HASH</small><strong id="time-slow">—</strong><span>10,000 guesses/sec</span></article>
+            <article class="scenario-card"><span class="scenario-icon">⌁</span><small>ONLINE LIMITED</small><strong id="time-online">—</strong><span>100 guesses/hour</span></article>
+          </div>
+          <p class="disclaimer">Estimates are rough educational models, not guarantees. Real attack speed depends on the hash, hardware, attacker strategy, and rate limits.</p>
+        </div>
+        <div class="result-section"><div class="section-title"><h3>Detected patterns</h3><span id="pattern-count">0 findings</span></div><div id="token-strip" class="token-strip"><span class="empty-state">Your detected patterns will appear here.</span></div></div>
+        <div class="result-section"><div class="section-title"><h3>Recommendations</h3><span>HOW TO IMPROVE</span></div><ul id="reasons-list" class="reasons-list"><li>Use a long, unique password or passphrase.</li></ul></div>
+        <div class="result-bottom"><span class="shield">◆</span><span><b>Privacy by design</b><small>Analysis runs locally. No account, tracking, or server required.</small></span></div>
+      </section>
+    </section>
+    <footer><span>PASSGUARD <b>·</b> PASSWORD CRACK METER</span><span>MADE FOR A SAFER DIGITAL LIFE</span></footer>
+    <section id="test-banner" class="test-panel" aria-live="polite"><b>Browser verification</b><span id="test-summary"></span><ul id="test-results"></ul></section>
+  </main>
+</body>
+</html>
